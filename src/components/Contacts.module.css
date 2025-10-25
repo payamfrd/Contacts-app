@@ -1,0 +1,140 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  box-shadow: 0 0 3px 1px #3f87a6;
+  background: linear-gradient(0.9turn, #3f87a6, #ebf8e1);
+  margin-top: 30px;
+  border-radius: 5px;
+  place-content: center;
+  height: fit-content;
+  font-weight: 700;
+}
+
+.inpBox {
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.container input {
+  border-radius: 5px;
+  padding: 5px 8px;
+  width: 70%;
+  box-shadow: 0 0 2px 1px gray;
+}
+
+.container input:focus {
+  box-shadow: 0 0 8px 1px gray;
+}
+
+.inputLbl {
+  display: block;
+  text-align: right;
+  margin-right: 80px;
+}
+
+.container button {
+  width: 50%;
+  margin: 15px auto;
+  border-radius: 5px;
+  padding: 8px 0;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: #00609b;
+  text-align: center;
+  color: #fff;
+  grid-column: 1 / span 2;
+  transition: 0.25s all ease-in-out;
+}
+
+.container button:hover {
+  background-color: #0073bb;
+}
+
+.alert {
+  text-align: center;
+  margin: 15px auto;
+  height: 30px;
+}
+
+.alert p {
+  color: #ff0000;
+  border-radius: 5px;
+  box-shadow: 0 0 3px 1px #f04d4d;
+  background: linear-gradient(0.9turn, #fd9393, #d5bcbc);
+  padding: 8px 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.success {
+  text-align: center;
+  margin: 15px 0;
+  height: 30px;
+}
+
+.success p {
+  color: #176a00;
+  border-radius: 5px;
+  box-shadow: 0 0 3px 1px #77e450;
+  background: linear-gradient(0.9turn, #65ff4e, #bcd5bf);
+  padding: 8px 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  gap: 10px;
+  margin-top: 1rem;
+}
+.buttons button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .container {
+    width: 90%;
+    margin: 30px auto 0;
+  }
+  .inputLbl {
+    margin-right: 60px;
+    width: 50%;
+  }
+  .alert {
+    width: 90%;
+  }
+}
+
+@media (max-width: 678px) {
+  .inputLbl {
+    margin-right: 45px;
+    width: 50%;
+  }
+}
+
+@media (max-width: 545px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .inputLbl {
+    text-align: center;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .container button {
+    width: 70%;
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+}

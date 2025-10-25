@@ -1,0 +1,38 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 0 3px 1px #3f87a6;
+  background: linear-gradient(0.9turn, #3f87a6, #ebf8e1);
+  border-radius: 5px;
+  margin-top: 5px;
+  padding: 10px 0;
+  background-color: lavender;
+}
+
+.container p {
+  background: -webkit-linear-gradient(0.90turn, #71a424, #3c463f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+@media (max-width:1000px) {
+  .container{
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 545px) {
+  .container h1{
+    font-size: 1.2rem;
+  }
+  .container p{
+    text-align: center;
+    padding: 0 10px;
+    font-size: 0.9rem;
+  }
+}

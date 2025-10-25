@@ -1,0 +1,191 @@
+.container {
+  width: 100%;
+  box-shadow: 0 0 3px 1px #3f87a6;
+  background: linear-gradient(0.9turn, #3f87a6, #ebf8e1);
+  margin-top: 30px;
+  border-radius: 5px;
+  height: fit-content;
+  padding: 20px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  margin: 0 auto 20px;
+}
+
+.headerDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 70%;
+}
+
+.deleteGp {
+  background-color: #0a92aa;
+  text-align: center;
+  color: #fff;
+  margin: 0 auto 0 0;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 8px 40px;
+  font-weight: 600;
+}
+
+.deleteGp:hover {
+  box-shadow: 0 0 5px 2px rgb(76, 229, 211);
+}
+
+.bulkActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 50%;
+}
+
+.bulkActions label {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: #0091ab;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: #fff;
+}
+
+.bulkActions label:hover {
+  box-shadow: 0 0 5px 2px rgb(76, 229, 211);
+}
+
+.bulkActions input {
+  background: none;
+}
+
+.cancelBtn {
+  background-color: rgb(234, 43, 43);
+  text-align: center;
+  color: #fff;
+  margin: 0 auto;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 5px 20px;
+  font-weight: 600;
+}
+
+.cancelBtn:hover {
+  box-shadow: 0 0 5px 2px rgb(255, 101, 101);
+}
+
+.deleteSelectedBtn {
+  background-color: #0091ab;
+  text-align: center;
+  color: #fff;
+  margin: 0 auto;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 5px;
+  font-weight: 600;
+}
+.deleteSelectedBtn:disabled {
+  opacity: 0.5;
+}
+
+.noData {
+  margin: 0 auto;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 0 3px 1px #3f87a6;
+  width: 90%;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+.resultCount {
+  font-size: 0.7rem;
+  color: #731111;
+  text-align: center;
+}
+
+input[type="checkbox"] {
+  accent-color: #6a4949;
+}
+
+@media (max-width: 1000px) {
+  .container {
+    width: 90%;
+    margin: 30px auto 0;
+  }
+  .bulkActions {
+    width: max-content;
+    gap: 5px;
+    padding-left: 40px;
+  }
+
+  .bulkActions label,
+  .deleteSelectedBtn {
+    width: max-content;
+    height: 30px;
+  }
+  .cancelBtn {
+    height: 30px;
+  }
+  .headerDetails {
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .deleteGp {
+    width: max-content;
+    padding: 8px 20px;
+  }
+  .header h2 {
+    font-size: 1rem;
+  }
+  .bulkActions label,
+  .deleteSelectedBtn,
+  .cancelBtn {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 545px) {
+  .container h2 {
+    font-size: 1rem;
+  }
+  .container input {
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .headerDetails{
+    flex-direction: row;
+    align-items: center;
+  }
+  .bulkActions{
+    flex-direction: column;
+    padding-left: 0;
+  }
+  .bulkActions label,
+  .deleteSelectedBtn,
+  .cancelBtn{
+    width: 90px;
+  }
+  .noData {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .deleteGp {
+    padding: 8px 10px;
+  }
+}

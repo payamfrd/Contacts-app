@@ -1,0 +1,60 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.modalBox {
+  background: #fff;
+  padding: 18px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.modalBox h3{
+    border-bottom: 2px solid rgb(145, 145, 145);
+}
+
+.modalBox h3::after{
+  content: "❗";
+  font-size: 1rem;
+  margin-right: 5px;
+  
+}
+
+.modalBox p{
+    margin-top: 10px;
+}
+
+.modalActions {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.modalActions button {
+  padding: 5px 18px;
+  box-shadow: 0 0 3px 1px gray;
+  border-radius: 5px;
+  background-color: #0a92aa;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modalActions button:nth-child(2) {
+  background-color: rgb(234, 43, 43);
+}
+.modalActions button:first-child:hover {
+  box-shadow: 0 0 5px 2px rgb(76, 229, 211);
+}
+.modalActions button:nth-child(2):hover {
+  box-shadow: 0 0 5px 2px rgb(255, 101, 101);
+}

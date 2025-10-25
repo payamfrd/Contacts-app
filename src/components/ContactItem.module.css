@@ -1,0 +1,80 @@
+.contactsBox {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 0.5fr;
+  margin: 10px auto;
+  box-shadow: 0 0 3px 1px #3f87a6;
+  border-radius: 5px;
+  padding: 10px 8px;
+  width: 90%;
+  background-color: #fff;
+}
+
+.contactsBox button {
+  text-align: center;
+  color: #fff;
+  margin: 0 auto;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 5px 0;
+  font-weight: 600;
+  width: 45px;
+}
+
+.email,
+.phone {
+  direction: ltr;
+  text-wrap: wrap;
+  width: inherit;
+}
+
+.email::before {
+  content: "📧";
+  margin-right: 8px;
+}
+
+.phone::before {
+  content: "📞";
+  margin-right: 8px;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.deleteBtn {
+  background-color: rgb(234, 43, 43);
+}
+
+.deleteBtn:hover {
+  box-shadow: 0 0 5px 2px rgb(255, 101, 101);
+}
+
+.editBtn {
+  background-color: #0a92aa;
+}
+
+.editBtn:hover {
+  box-shadow: 0 0 5px 2px rgb(76, 229, 211);
+}
+
+@media (max-width: 992px) {
+  .contactsBox {
+    place-items: center;
+  }
+  .email,
+  .phone,.family {
+    width: max-content;
+  }
+  .btns {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 992px) {
+  .contactsBox {
+    overflow-x: scroll;
+    gap: 20px;
+  }
+}
