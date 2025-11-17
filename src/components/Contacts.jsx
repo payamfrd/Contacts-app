@@ -1,65 +1,44 @@
-import { useState } from "react";
+import { useContext } from "react";
 import styles from "./Contacts.module.css";
 import ContactList from "./ContactList";
 import Modal from "./Modal.jsx";
 import EditModal from "./EditModal.jsx";
 import inputs from "../constants/inputs.js";
 import { v4 } from "uuid";
+import { ContactsContext } from "../contexts/ContactsProvider.jsx";
 
 const Contacts = () => {
-  const [success, setSuccess] = useState("");
-  const [alert, setAlert] = useState("");
-  const [contacts, setContacts] = useState([]);
-  const [contact, setContact] = useState({
-    id: "",
-    name: "",
-    lastname: "",
-    email: "",
-    phone: "",
-  });
-  const [confirmAction, setConfirmAction] = useState({
-    isOpen: false,
-    type: "",
-    payload: null,
-  });
-  const [editingContact, setEditingContact] = useState(null);
+  const { state, dispatch } = useContext(ContactsContext);
 
   const askConfirm = (type, payload = null) => {
-    setConfirmAction({ isOpen: true, type, payload });
+    dispatch({
+      type: "ASK_CONFIRM",
+      actionType: type,
+      payload,
+    });
   };
 
-  const closeConfirm = () =>
-    setConfirmAction({ isOpen: false, type: "", payload: null });
+  const closeConfirm = () => dispatch({ type: "CLOSE_CONFIRM" });
 
   const handleConfirmAction = () => {
-    const { type, payload } = confirmAction;
-
+    const { type, payload } = state.confirmAction;
     if (type === "delete") {
-      setContacts((prev) => prev.filter((c) => c.id !== payload));
-      setSuccess("مخاطب با موفقیت حذف شد ✅");
+      dispatch({ type: "DELETE_CONTACT", id: payload });
     }
 
     if (type === "bulkDelete") {
-      setContacts((prev) => prev.filter((c) => !payload.includes(c.id)));
-      setSuccess("مخاطبین انتخاب‌شده با موفقیت حذف شدند ✅");
+      dispatch({ type: "BULK_DELETE", ids: payload });
     }
 
     if (type === "edit") {
-      setContacts((prev) =>
-        prev.map((c) => (c.id === payload.id ? { ...payload } : c))
-      );
-      setEditingContact(null);
-      setSuccess("تغییرات با موفقیت ذخیره شدند ✅");
+      dispatch({ type: "CONFIRM_EDIT", payload });
     }
 
     if (type === "add") {
-      setContacts((prev) => [...prev, { ...payload, id: v4() }]);
-      setContact({ id: "", name: "", lastname: "", email: "", phone: "" });
-      setSuccess("مخاطب با موفقیت اضافه شد ✅");
+      dispatch({ type: "ADD_CONTACT", payload: { ...payload, id: v4() } });
     }
 
-    closeConfirm();
-    setTimeout(() => setSuccess(""), 3000);
+    dispatch({ type: "CLOSE_CONFIRM" });
   };
   // delete
   const askDelete = (id) => askConfirm("delete", id);
@@ -67,50 +46,61 @@ const Contacts = () => {
 
   // edit
   const askEdit = (id) => {
-    const selected = contacts.find((c) => c.id === id);
+    const selected = state.contacts.find((c) => c.id === id);
     if (!selected) return;
-    setEditingContact({ ...selected });
+
+    dispatch({ type: "START_EDIT", payload: selected });
   };
+
   const confirmEdit = (updated) => {
     askConfirm("edit", updated);
   };
 
+  const cancelEdit = () => dispatch({ type: "START_EDIT", payload: null });
+
   // add
   const changeHandler = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setContact((contact) => ({ ...contact, [name]: value }));
+    dispatch({
+      type: "SET_CONTACT_FIELD",
+      name: e.target.name,
+      value: e.target.value,
+    });
   };
 
   const addHandler = (event) => {
     event.preventDefault();
     if (
-      !contact.name ||
-      !contact.lastname ||
-      !contact.email ||
-      !contact.phone
+      !state.contact.name ||
+      !state.contact.lastname ||
+      !state.contact.email ||
+      !state.contact.phone
     ) {
-      setAlert("لطفا فیلد های بالا را کامل کنید!");
+      dispatch({ type: "SET_ALERT", payload: "لطفا فیلدها را کامل کنید!" });
       return;
     }
 
-    setAlert("");
-    askConfirm("add", { ...contact });
+    dispatch({ type: "SET_ALERT", payload: "" });
+    dispatch({
+      type: "ASK_CONFIRM",
+      actionType: "add",
+      payload: state.contact,
+    });
   };
 
-  const cancelEdit = () => setEditingContact(null);
 
   return (
     <>
       <form onSubmit={addHandler} className={styles.container}>
         {inputs.map((i, index) => (
           <div className={styles.inpBox} key={index}>
-            <label htmlFor={i.name} className={styles.inputLbl}>{i.id}</label>
+            <label htmlFor={i.name} className={styles.inputLbl}>
+              {i.id}
+            </label>
             <input
               type={i.type}
               name={i.name}
               id={i.name}
-              value={contact[i.name]}
+              value={state.contact[i.name]}
               onChange={changeHandler}
             />
           </div>
@@ -118,25 +108,25 @@ const Contacts = () => {
         <button type="submit">اضافه کردن به لیست</button>
       </form>
 
-      <div className={styles.alert}>{alert && <p>{alert}</p>}</div>
+      <div className={styles.alert}>{state.alert && <p>{state.alert}</p>}</div>
 
       <ContactList
-        contacts={contacts}
+        contacts={state.contacts}
         askDelete={askDelete}
         askEdit={askEdit}
         onBulkDelete={onBulkDelete}
       />
       <Modal
-        isOpen={confirmAction.isOpen}
+        isOpen={state.confirmAction.isOpen}
         title="تأیید عملیات"
         message={
-          confirmAction.type === "delete"
+          state.confirmAction.type === "delete"
             ? "آیا از حذف این مخاطب اطمینان دارید؟"
-            : confirmAction.type === "bulkDelete"
+            : state.confirmAction.type === "bulkDelete"
             ? "آیا از حذف مخاطبین انتخاب‌شده اطمینان دارید؟"
-            : confirmAction.type === "edit"
+            : state.confirmAction.type === "edit"
             ? "آیا از ذخیره تغییرات مطمئن هستید؟"
-            : confirmAction.type === "add"
+            : state.confirmAction.type === "add"
             ? "آیا از افزودن این مخاطب مطمئن هستید؟"
             : ""
         }
@@ -144,11 +134,13 @@ const Contacts = () => {
         onCancel={closeConfirm}
       />
       <EditModal
-        contact={editingContact}
+        contact={state.editingContact}
         onSave={confirmEdit}
         onCancel={cancelEdit}
       />
-      <div className={styles.success}>{success && <p>{success}</p>}</div>
+      <div className={styles.success}>
+        {state.success && <p>{state.success}</p>}
+      </div>
     </>
   );
 };

@@ -2,18 +2,14 @@ import { useState } from "react";
 import ContactItem from "./ContactItem";
 import styles from "./ContactList.module.css";
 import SearchBox from "./SearchBox";
-
 const ContactList = ({ contacts, askDelete, askEdit, onBulkDelete }) => {
   const [deleteAll, setDeleteAll] = useState(false);
   const [selectedId, setSelectedId] = useState([]);
   const [searchBox, setSearchBox] = useState("");
-
   const searchHandler = (value) => {
     setSearchBox(value);
   };
-
   const searchText = searchBox.trim().toLowerCase();
-
   const filterSearch =
     searchText === ""
       ? contacts
@@ -29,13 +25,11 @@ const ContactList = ({ contacts, askDelete, askEdit, onBulkDelete }) => {
             phone.includes(searchText)
           );
         });
-
   const toggleSelect = (id) => {
     setSelectedId((prev) =>
       prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
     );
   };
-
   const toggleSelectAll = () => {
     if (selectedId.length === filterSearch.length) {
       setSelectedId([]);
@@ -43,7 +37,6 @@ const ContactList = ({ contacts, askDelete, askEdit, onBulkDelete }) => {
       setSelectedId(filterSearch.map((c) => c.id));
     }
   };
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -92,10 +85,9 @@ const ContactList = ({ contacts, askDelete, askEdit, onBulkDelete }) => {
               </>
             )}
           </div>
-          <SearchBox searchHandler={searchHandler} value={searchBox}/>
+          <SearchBox searchHandler={searchHandler} value={searchBox} />
         </div>
       </div>
-
       {filterSearch.length ? (
         filterSearch.map((contact) => (
           <ContactItem
@@ -111,14 +103,12 @@ const ContactList = ({ contacts, askDelete, askEdit, onBulkDelete }) => {
       ) : (
         <p className={styles.noData}>هیچ مخاطبی وجود ندارد.</p>
       )}
-
       <p className={styles.resultCount}>
         {searchBox
-          ? `نتیجه جستوجو ${filterSearch.length} از ${contacts.length}`
-          : `تعداد کل مخاطبین : ${contacts.length}`}
+          ? `نتیجه جستجو ${filterSearch.length} از ${contacts.length}`
+          : `تعداد کل مخاطبین: ${contacts.length}`}
       </p>
     </div>
   );
 };
-
 export default ContactList;
